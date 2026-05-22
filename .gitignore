@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Virtual environments
+venv/
+.env/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+
+# Data
+data/raw/
+data/interim/
+data/processed/
+
+# Models
+models/
+
+# Outputs
+outputs/
+
+# FAISS
+*.bin
+
+# Logs
+*.log
+
+# Misc
+.idea/
+.vscode/
+.gh-config/

@@ -1,0 +1,20 @@
+[MASTER]
+persistent=no
+init-hook='import sys; from pathlib import Path; sys.path.insert(0, str(Path.cwd()))'
+
+[FORMAT]
+max-line-length=120
+
+[MESSAGES CONTROL]
+disable=
+    broad-exception-caught,
+    duplicate-code,
+    too-many-arguments,
+    too-many-positional-arguments,
+    too-many-locals,
+    too-many-branches,
+    too-many-statements,
+    wrong-import-position,
+    no-value-for-parameter,
+    disallowed-name,
+    trailing-newlines

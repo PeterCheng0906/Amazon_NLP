@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Amazon Customer Support NLP Pipeline</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Recruiter-facing MLE demo</p>
+          <h1>Amazon E-commerce Customer Support NLP Pipeline</h1>
+          <p class="subtitle">
+            Intent classification, sentiment detection, semantic retrieval, and safe support-response generation.
+          </p>
+        </div>
+        <div class="hero-status" aria-label="Model status">
+          <span class="status-dot"></span>
+          <span>Production default: TF-IDF + Logistic Regression</span>
+        </div>
+      </section>
+
+      {% if status.warnings %}
+      <section class="notice" id="startupNotice">
+        <strong>Startup warnings</strong>
+        <ul>
+          {% for warning in status.warnings %}
+          <li>{{ warning }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      <section class="workspace-grid">
+        <article class="panel input-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Analyze a message</p>
+              <h2>Customer Message</h2>
+            </div>
+          </div>
+
+          <label class="sr-only" for="messageInput">Customer message</label>
+          <textarea
+            id="messageInput"
+            rows="8"
+            placeholder="Paste a customer review or support message here..."
+          >The item arrived broken and I want a refund.</textarea>
+
+          <div class="examples" aria-label="Example messages">
+            <button type="button" data-example="The item arrived broken and I want a refund.">Broken item refund</button>
+            <button type="button" data-example="My package arrived late and tracking has not updated.">Late delivery</button>
+            <button type="button" data-example="Does this fit a queen mattress and what are the dimensions?">Sizing question</button>
+            <button type="button" data-example="I love this product. It works great and the quality is excellent.">Positive feedback</button>
+          </div>
+
+          <div class="actions">
+            <button id="analyzeButton" class="primary-button" type="button">
+              <span class="button-label">Analyze Message</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+            <p class="hint">Returns model predictions, retrieval context, and a safe support reply.</p>
+          </div>
+
+          <div id="errorBox" class="error-box hidden" role="alert"></div>
+        </article>
+
+        <aside class="panel model-panel">
+          <p class="eyebrow">Model selection</p>
+          <h2>Production Defaults</h2>
+          <p>
+            Production default: TF-IDF + Logistic Regression baseline.
+          </p>
+          <p>
+            BERT was evaluated as an experimental comparison but baseline was selected due to stronger macro F1 and lower inference cost.
+          </p>
+          <dl class="status-list">
+            <div>
+              <dt>Sentiment model</dt>
+              <dd>{{ "Loaded" if status.sentiment_model_loaded else "Unavailable" }}</dd>
+            </div>
+            <div>
+              <dt>Intent model</dt>
+              <dd>{{ "Loaded" if status.intent_model_loaded else "Unavailable" }}</dd>
+            </div>
+            <div>
+              <dt>Retriever</dt>
+              <dd>{{ "Available" if status.retriever_artifacts_available else "Unavailable" }}</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+
+      <section id="resultsSection" class="results hidden" aria-live="polite">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Pipeline output</p>
+            <h2>Results Dashboard</h2>
+          </div>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric-card">
+            <span>Sentiment</span>
+            <strong id="sentimentValue">-</strong>
+            <small id="sentimentConfidence"></small>
+          </article>
+          <article class="metric-card">
+            <span>Intent</span>
+            <strong id="intentValue">-</strong>
+            <small id="intentConfidence"></small>
+          </article>
+          <article class="metric-card">
+            <span>Urgency</span>
+            <strong id="urgencyValue">-</strong>
+            <small id="toneValue"></small>
+          </article>
+          <article class="metric-card">
+            <span>Confidence</span>
+            <strong id="confidenceValue">-</strong>
+            <small>model probability when available</small>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel reply-panel">
+            <p class="eyebrow">Generated customer-support reply</p>
+            <p id="replyText" class="reply-text"></p>
+            <div class="next-step">
+              <span>Recommended next step</span>
+              <p id="nextStepText"></p>
+            </div>
+            <div>
+              <span class="micro-heading">Safety notes</span>
+              <ul id="safetyList" class="safety-list"></ul>
+            </div>
+          </article>
+
+          <article class="panel cases-panel">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Semantic retrieval</p>
+                <h2>Similar Historical Cases</h2>
+              </div>
+            </div>
+            <p id="retrievalWarning" class="muted"></p>
+            <div id="casesList" class="cases-list"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
