@@ -7,7 +7,7 @@
 ![ML](https://img.shields.io/badge/ML-scikit--learn%20%7C%20Transformers-orange)
 ![Tests](https://img.shields.io/badge/tests-pytest-green)
 
-## Recruiter Summary
+## Repository Summary
 
 This repository demonstrates a complete applied MLE workflow: streaming data ingestion, raw data preservation, preprocessing, weak supervision, train/validation/test splitting, baseline and transformer model comparison, semantic retrieval, safe response generation, and an interactive Flask demo. The project is designed to be cloned, reviewed, and run without shipping private data, raw datasets, model weights, or local virtual environments.
 
@@ -33,7 +33,7 @@ This repository demonstrates a complete applied MLE workflow: streaming data ing
 
 ## Project Overview
 
-This project is an end-to-end machine learning engineering pipeline for customer-support automation using Amazon customer review data. It ingests large-scale review data, cleans and labels it, trains intent and sentiment classifiers, evaluates TF-IDF baselines against DistilBERT, and builds a semantic retrieval layer with FAISS. The final system detects customer intent, sentiment, and urgency, retrieves similar historical cases, and generates safe template-based support responses. A polished Flask demo ties the pipeline together for interactive recruiter-facing review.
+This project is an end-to-end machine learning engineering pipeline for customer-support automation using Amazon customer review data. It ingests large-scale review data, cleans and labels it, trains intent and sentiment classifiers, evaluates TF-IDF baselines against DistilBERT, and builds a semantic retrieval layer with FAISS. The final system detects customer intent, sentiment, and urgency, retrieves similar historical cases, and generates safe template-based support responses. A polished Flask demo ties the pipeline together for interactive review.
 
 ## Business Problem
 
